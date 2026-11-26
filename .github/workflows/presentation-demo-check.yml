@@ -1,0 +1,26 @@
+name: Presentation assessment practice and skip checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/src/brainclassroom/onboarding/StarterAssessmentService.java'
+      - 'frontend/src/brainclassroom/frontend/OnboardingPanel.java'
+      - 'frontend/checks/brainclassroom/onboarding/StarterAssessmentCheck.java'
+      - 'frontend/checks/brainclassroom/frontend/OnboardingCheck.java'
+      - 'frontend/checks/brainclassroom/frontend/ScoreStorageCheck.java'
+      - 'frontend/checks/brainclassroom/frontend/UserIntegrationCheck.java'
+      - 'src/brainclassroom/service/ClassroomService.java'
+      - '.github/workflows/presentation-demo-check.yml'
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run frontend, backend and game headless checks
+        run: bash frontend/scripts/check.sh
